@@ -12,6 +12,8 @@ Roles are used to determined player permissions.
 
 * `APP_MINUS_TRACKING` (value: `'app-tracking'`)
 
+* `APP_MINUS_SERVICES` (value: `'app-services'`)
+
 * `APP_MINUS_ESI_MINUS_LOGIN` (value: `'app-esi-login'`)
 
 * `APP_MINUS_ESI_MINUS_PROXY` (value: `'app-esi-proxy'`)
@@ -20,6 +22,16 @@ Roles are used to determined player permissions.
 
 * `APP_MINUS_MCP` (value: `'app-mcp'`)
 
+* `APP_MINUS_MCP_MINUS_CHARS` (value: `'app-mcp-chars'`)
+
+* `APP_MINUS_MCP_MINUS_GROUPS` (value: `'app-mcp-groups'`)
+
+* `APP_MINUS_MCP_MINUS_SERVICES` (value: `'app-mcp-services'`)
+
+* `APP_MINUS_MCP_MINUS_TRACKING` (value: `'app-mcp-tracking'`)
+
+* `APP_MINUS_MCP_MINUS_ESI_MINUS_PROXY` (value: `'app-mcp-esi-proxy'`)
+
 * `USER` (value: `'user'`)
 
 * `USER_MINUS_ADMIN` (value: `'user-admin'`)
@@ -27,6 +39,8 @@ Roles are used to determined player permissions.
 * `USER_MINUS_MANAGER` (value: `'user-manager'`)
 
 * `USER_MINUS_CHARS` (value: `'user-chars'`)
+
+* `USER_MINUS_ADMIN` (value: `'user-admin'`)
 
 * `GROUP_MINUS_ADMIN` (value: `'group-admin'`)
 

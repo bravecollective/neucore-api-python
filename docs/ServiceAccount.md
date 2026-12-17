@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **service_id** | **int** |  | 
 **service_name** | **str** |  | 
+**player_id** | **int** |  | 
 **character_id** | **int** |  | 
 **username** | **str** |  | 
 **status** | **str** |  | 

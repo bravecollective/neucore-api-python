@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 The Neucore MCP server.
 
-Needs role: app-mcp.
+Needs role: app-mcp.<br>Some tools need an additional role: app-mcp-chars, app-mcp-groups, app-mcp-services, app-mcp-tracking or app-mcp-esi-proxy. See doc/MCP-Server.md for the mapping.
 
 ### Example
 
