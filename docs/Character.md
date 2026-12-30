@@ -1,5 +1,6 @@
 # Character
 
+An EVE character.
 
 ## Properties
 
@@ -9,8 +10,8 @@ Name | Type | Description | Notes
 **valid_token_time** | **datetime** | Date and time when the valid token property of the default token was last changed. | [optional] 
 **token_last_checked** | **datetime** | Date and time when the default token was last checked. | [optional] 
 **id** | **int** | EVE character ID. | 
-**name** | **str** | EVE character name. | 
-**main** | **bool** |  | [optional] 
+**name** | **str** | EVE character name. | [default to '']
+**main** | **bool** |  | [optional] [default to False]
 **esi_tokens** | [**List[EsiToken]**](EsiToken.md) | ESI tokens of the character (API: not included by default). | [optional] 
 **created** | **datetime** |  | [optional] 
 **last_update** | **datetime** | Last ESI update. | [optional] 

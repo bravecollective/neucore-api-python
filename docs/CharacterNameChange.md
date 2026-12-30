@@ -6,7 +6,7 @@ A previous character name.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**old_name** | **str** |  | 
+**old_name** | **str** |  | [default to '']
 **change_date** | **datetime** |  | 
 
 ## Example

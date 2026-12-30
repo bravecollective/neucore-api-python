@@ -3,7 +3,10 @@
 - Get the generator, check releases here https://github.com/OpenAPITools/openapi-generator/releases:
   ```shell
   export GENERATOR_VERSION=7.29.0
-  wget https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/$GENERATOR_VERSION/openapi-generator-cli-$GENERATOR_VERSION.jar
+  GENERATOR_FILE="openapi-generator-cli-$GENERATOR_VERSION.jar"
+  if [ ! -f "$GENERATOR_FILE" ]; then
+    wget "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/$GENERATOR_VERSION/$GENERATOR_FILE"
+  fi
   ```
 
 - Copy the OpenAPI definition file from a [release](https://github.com/tkhamez/neucore/releases) from
@@ -20,7 +23,7 @@
 
 - Generate the client:
   ```shell
-  java -jar openapi-generator-cli-$GENERATOR_VERSION.jar generate -i application-api-3.yml -g python -c openapi-config.json
+  java -jar $GENERATOR_FILE generate -i application-api-3.yml -g python -c openapi-config.json
   ```
 
 - Revert changes in `.gitignore`:

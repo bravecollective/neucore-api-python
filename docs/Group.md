@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 **id** | **int** | Group ID. | 
 **name** | **str** | A unique group name (can be changed). | 
 **description** | **str** |  | [optional] 
-**visibility** | **str** |  | [optional] 
-**auto_accept** | **bool** |  | [optional] 
-**is_default** | **bool** |  | [optional] 
+**visibility** | **str** |  | [optional] [default to 'private']
+**auto_accept** | **bool** |  | [optional] [default to False]
+**is_default** | **bool** |  | [optional] [default to False]
 **is_auto_managed** | **bool** | API: The value of this property is not always set. | [optional] 
 
 ## Example

@@ -11,8 +11,8 @@ Name | Type | Description | Notes
 **corporation_name** | **str** | Corporation of main character (API: not included by default) | [optional] 
 **alliance_name** | **str** | Alliance of main character (API: not included by default) | [optional] 
 **id** | **int** |  | 
-**name** | **str** | A name for the player.  This is the EVE character name of the current main character or the most recent main character, if there isn&#39;t one at the moment. | 
-**status** | **str** | Player account status. | [optional] 
+**name** | **str** | A name for the player.  This is the EVE character name of the current main character or the most recent main character, if there isn&#39;t one at the moment. | [default to '']
+**status** | **str** | Player account status. | [optional] [default to 'standard']
 **roles** | [**List[Role]**](Role.md) | Roles for authorisation. | [optional] 
 **characters** | [**List[Character]**](Character.md) |  | [optional] 
 **groups** | [**List[Group]**](Group.md) | Group membership. | [optional] 

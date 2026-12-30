@@ -6,9 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** |  | 
-**name** | **str** | Names starting with &#39;core.&#39; are reserved for internal use. | 
-**description** | **str** |  | 
-**esi_scopes** | **str** |  | 
+**name** | **str** | Names starting with &#39;core.&#39; are reserved for internal use. | [default to '']
+**description** | **str** |  | [default to '']
+**esi_scopes** | **str** |  | [default to '']
 **eve_roles** | **List[str]** | Maximum length of all roles separated by comma: 1024. | 
 
 ## Example
