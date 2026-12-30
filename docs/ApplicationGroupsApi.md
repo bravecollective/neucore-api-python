@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**corp_groups_v1**](ApplicationGroupsApi.md#corp_groups_v1) | **GET** /app/v1/corp-groups/{cid} | Return groups of the corporation.
 [**corp_groups_v2**](ApplicationGroupsApi.md#corp_groups_v2) | **GET** /app/v2/corp-groups/{cid} | Return groups of the corporation.
 [**group_members_v1**](ApplicationGroupsApi.md#group_members_v1) | **GET** /app/v1/group-members/{groupId} | Returns the main character IDs from all group members.
+[**group_v1**](ApplicationGroupsApi.md#group_v1) | **GET** /app/v1/group/{id} | Returns a single group with all properties.
 [**groups_bulk_v1**](ApplicationGroupsApi.md#groups_bulk_v1) | **POST** /app/v1/groups | Return groups of multiple players, identified by one of their character IDs.
 [**groups_v1**](ApplicationGroupsApi.md#groups_v1) | **GET** /app/v1/groups/{cid} | Return groups of the character&#39;s player account.
 [**groups_v2**](ApplicationGroupsApi.md#groups_v2) | **GET** /app/v2/groups/{cid} | Return groups of the character&#39;s player account.
@@ -172,7 +173,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | List of groups. |  -  |
+**200** | List of groups (id and name properties only). |  -  |
 **403** | Not authorized. |  -  |
 **404** | Alliance not found. (default reason phrase) |  -  |
 **500** |  |  -  |
@@ -253,7 +254,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | List of groups. |  -  |
+**200** | List of groups (id and name properties only). |  -  |
 **403** | Not authorized. |  -  |
 **404** | Reason phrase: Alliance not found. |  -  |
 **500** |  |  -  |
@@ -415,7 +416,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | List of groups. |  -  |
+**200** | List of groups (id and name properties only). |  -  |
 **403** | Not authorized. |  -  |
 **404** | Corporation not found. (default reason phrase) |  -  |
 **500** |  |  -  |
@@ -496,7 +497,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | List of groups. |  -  |
+**200** | List of groups (id and name properties only). |  -  |
 **403** | Not authorized. |  -  |
 **404** | Reason phrase: Corporation not found. |  -  |
 **500** |  |  -  |
@@ -585,6 +586,87 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **group_v1**
+> Group group_v1(id)
+
+Returns a single group with all properties.
+
+Needs role: app-groups.
+
+### Example
+
+* Bearer Authentication (BearerAuth):
+
+```python
+import neucore_api
+from neucore_api.models.group import Group
+from neucore_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://localhost/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neucore_api.Configuration(
+    host = "https://localhost/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BearerAuth
+configuration = neucore_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with neucore_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = neucore_api.ApplicationGroupsApi(api_client)
+    id = 56 # int | Group ID.
+
+    try:
+        # Returns a single group with all properties.
+        api_response = api_instance.group_v1(id)
+        print("The response of ApplicationGroupsApi->group_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApplicationGroupsApi->group_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| Group ID. | 
+
+### Return type
+
+[**Group**](Group.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The group with all scalar properties (no collections). |  -  |
+**403** | Not authorized. |  -  |
+**404** | Group not found or app may not see it. |  -  |
+**500** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **groups_bulk_v1**
 > List[CharacterGroups] groups_bulk_v1(request_body)
 
@@ -659,7 +741,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | List of characters (id, name and corporation properties only) with groups. |  -  |
+**200** | List of characters (id, name and corporation properties only) with groups (id and name properties only). |  -  |
 **400** | Invalid body. |  -  |
 **403** | Not authorized. |  -  |
 **500** |  |  -  |
@@ -740,7 +822,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | List of groups. |  -  |
+**200** | List of groups (id and name properties only). |  -  |
 **403** | Not authorized. |  -  |
 **404** | Character not found. (default reason phrase) |  -  |
 **500** |  |  -  |
@@ -821,7 +903,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | List of groups. |  -  |
+**200** | List of groups (id and name properties only). |  -  |
 **403** | Not authorized. |  -  |
 **404** | Reason phrase: Character not found. |  -  |
 **500** |  |  -  |
@@ -906,7 +988,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | List of groups. |  -  |
+**200** | List of groups (id and name properties only). |  -  |
 **403** | Not authorized. |  -  |
 **500** |  |  -  |
 

@@ -258,7 +258,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **esi_post_v1**
-> str esi_post_v1(esi_path_query, datasource, body, neucore_eve_character=neucore_eve_character, neucore_eve_login=neucore_eve_login)
+> str esi_post_v1(esi_path_query, body, neucore_eve_character=neucore_eve_character, neucore_eve_login=neucore_eve_login, x_compatibility_date=x_compatibility_date, accept_language=accept_language, datasource=datasource)
 
 See POST /app/v2/esi. The only difference are the return values in case of errors.
 
@@ -291,15 +291,17 @@ configuration = neucore_api.Configuration(
 with neucore_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = neucore_api.ApplicationESIApi(api_client)
-    esi_path_query = 'esi_path_query_example' # str | 
-    datasource = 'datasource_example' # str | 
+    esi_path_query = 'esi_path_query_example' # str | The ESI path and query string (without the datasource parameter).
     body = 'body_example' # str | 
     neucore_eve_character = 'neucore_eve_character_example' # str | The EVE character ID those token should be used. Has priority over the query parameter 'datasource' (optional)
     neucore_eve_login = 'neucore_eve_login_example' # str | The EVE login name from which the token should be used, defaults to core.default. (optional)
+    x_compatibility_date = 'x_compatibility_date_example' # str | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. (optional)
+    accept_language = 'accept_language_example' # str |  (optional)
+    datasource = 'datasource_example' # str | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. (optional)
 
     try:
         # See POST /app/v2/esi. The only difference are the return values in case of errors.
-        api_response = api_instance.esi_post_v1(esi_path_query, datasource, body, neucore_eve_character=neucore_eve_character, neucore_eve_login=neucore_eve_login)
+        api_response = api_instance.esi_post_v1(esi_path_query, body, neucore_eve_character=neucore_eve_character, neucore_eve_login=neucore_eve_login, x_compatibility_date=x_compatibility_date, accept_language=accept_language, datasource=datasource)
         print("The response of ApplicationESIApi->esi_post_v1:\n")
         pprint(api_response)
     except Exception as e:
@@ -313,11 +315,13 @@ with neucore_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **esi_path_query** | **str**|  | 
- **datasource** | **str**|  | 
+ **esi_path_query** | **str**| The ESI path and query string (without the datasource parameter). | 
  **body** | **str**|  | 
  **neucore_eve_character** | **str**| The EVE character ID those token should be used. Has priority over the query parameter &#39;datasource&#39; | [optional] 
  **neucore_eve_login** | **str**| The EVE login name from which the token should be used, defaults to core.default. | [optional] 
+ **x_compatibility_date** | **str**| The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. | [optional] 
+ **accept_language** | **str**|  | [optional] 
+ **datasource** | **str**| The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. | [optional] 
 
 ### Return type
 
@@ -336,8 +340,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** |  |  * Expires -  <br>  |
-**304** |  |  * Expires -  <br>  |
+**200** | The data from ESI.&lt;br&gt; Please note that the JSON schema type can be an object, array or number etc., unfortunately, there is no way to document this. |  * Expires - RFC7231 formatted datetime string <br>  |
+**304** | Not modified |  * Expires - RFC7231 formatted datetime string <br>  |
 **400** |  |  -  |
 **401** |  |  -  |
 **403** |  |  -  |
@@ -350,7 +354,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **esi_post_v2**
-> str esi_post_v2(esi_path_query, datasource, body, neucore_eve_character=neucore_eve_character, neucore_eve_login=neucore_eve_login, x_compatibility_date=x_compatibility_date, accept_language=accept_language)
+> str esi_post_v2(esi_path_query, body, neucore_eve_character=neucore_eve_character, neucore_eve_login=neucore_eve_login, x_compatibility_date=x_compatibility_date, accept_language=accept_language, datasource=datasource)
 
 Same as GET /app/v2/esi, but for POST requests.
 
@@ -383,17 +387,17 @@ configuration = neucore_api.Configuration(
 with neucore_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = neucore_api.ApplicationESIApi(api_client)
-    esi_path_query = 'esi_path_query_example' # str | 
-    datasource = 'datasource_example' # str | 
+    esi_path_query = 'esi_path_query_example' # str | The ESI path and query string (without the datasource parameter).
     body = 'body_example' # str | JSON encoded data.
     neucore_eve_character = 'neucore_eve_character_example' # str | The EVE character ID those token should be used. Has priority over the query parameter 'datasource' (optional)
     neucore_eve_login = 'neucore_eve_login_example' # str | The EVE login name from which the token should be used, defaults to core.default. (optional)
-    x_compatibility_date = 'x_compatibility_date_example' # str | The ESI compatibility date. (optional)
+    x_compatibility_date = 'x_compatibility_date_example' # str | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. (optional)
     accept_language = 'accept_language_example' # str |  (optional)
+    datasource = 'datasource_example' # str | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. (optional)
 
     try:
         # Same as GET /app/v2/esi, but for POST requests.
-        api_response = api_instance.esi_post_v2(esi_path_query, datasource, body, neucore_eve_character=neucore_eve_character, neucore_eve_login=neucore_eve_login, x_compatibility_date=x_compatibility_date, accept_language=accept_language)
+        api_response = api_instance.esi_post_v2(esi_path_query, body, neucore_eve_character=neucore_eve_character, neucore_eve_login=neucore_eve_login, x_compatibility_date=x_compatibility_date, accept_language=accept_language, datasource=datasource)
         print("The response of ApplicationESIApi->esi_post_v2:\n")
         pprint(api_response)
     except Exception as e:
@@ -407,13 +411,13 @@ with neucore_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **esi_path_query** | **str**|  | 
- **datasource** | **str**|  | 
+ **esi_path_query** | **str**| The ESI path and query string (without the datasource parameter). | 
  **body** | **str**| JSON encoded data. | 
  **neucore_eve_character** | **str**| The EVE character ID those token should be used. Has priority over the query parameter &#39;datasource&#39; | [optional] 
  **neucore_eve_login** | **str**| The EVE login name from which the token should be used, defaults to core.default. | [optional] 
- **x_compatibility_date** | **str**| The ESI compatibility date. | [optional] 
+ **x_compatibility_date** | **str**| The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. | [optional] 
  **accept_language** | **str**|  | [optional] 
+ **datasource** | **str**| The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. | [optional] 
 
 ### Return type
 
@@ -432,21 +436,21 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** |  |  * Expires -  <br>  |
-**304** |  |  * Expires -  <br>  |
-**400** |  |  -  |
-**401** |  |  -  |
-**403** |  |  -  |
-**420** |  |  -  |
-**429** |  |  * Retry-After - Delay in seconds. <br>  |
-**500** |  |  -  |
-**503** |  |  -  |
-**504** |  |  -  |
+**200** | The data from ESI.&lt;br&gt; Please note that the JSON schema type can be an object, array or number etc., unfortunately, there is no way to document this. |  * Expires - RFC7231 formatted datetime string <br>  |
+**304** | Not modified |  * Expires - RFC7231 formatted datetime string <br>  |
+**400** | Bad request, see reason phrase and/or body for more. |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**420** | Error limited |  -  |
+**429** | An ESI limit was reached, see body for details. The minimum of seconds to try again. |  * Retry-After - Delay in seconds. <br>  |
+**500** | Internal server error |  -  |
+**503** | Service unavailable |  -  |
+**504** | Gateway timeout |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **esi_v1**
-> str esi_v1(esi_path_query, datasource, neucore_eve_character=neucore_eve_character, neucore_eve_login=neucore_eve_login)
+> str esi_v1(esi_path_query, neucore_eve_character=neucore_eve_character, neucore_eve_login=neucore_eve_login, x_compatibility_date=x_compatibility_date, accept_language=accept_language, datasource=datasource)
 
 See GET /app/v2/esi. The only difference are the return values in case of errors.
 
@@ -479,14 +483,16 @@ configuration = neucore_api.Configuration(
 with neucore_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = neucore_api.ApplicationESIApi(api_client)
-    esi_path_query = 'esi_path_query_example' # str | 
-    datasource = 'datasource_example' # str | 
+    esi_path_query = 'esi_path_query_example' # str | The ESI path and query string (without the datasource parameter).
     neucore_eve_character = 'neucore_eve_character_example' # str | The EVE character ID those token should be used. Has priority over the query parameter 'datasource' (optional)
     neucore_eve_login = 'neucore_eve_login_example' # str | The EVE login name from which the token should be used, defaults to core.default. (optional)
+    x_compatibility_date = 'x_compatibility_date_example' # str | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. (optional)
+    accept_language = 'accept_language_example' # str |  (optional)
+    datasource = 'datasource_example' # str | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. (optional)
 
     try:
         # See GET /app/v2/esi. The only difference are the return values in case of errors.
-        api_response = api_instance.esi_v1(esi_path_query, datasource, neucore_eve_character=neucore_eve_character, neucore_eve_login=neucore_eve_login)
+        api_response = api_instance.esi_v1(esi_path_query, neucore_eve_character=neucore_eve_character, neucore_eve_login=neucore_eve_login, x_compatibility_date=x_compatibility_date, accept_language=accept_language, datasource=datasource)
         print("The response of ApplicationESIApi->esi_v1:\n")
         pprint(api_response)
     except Exception as e:
@@ -500,10 +506,12 @@ with neucore_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **esi_path_query** | **str**|  | 
- **datasource** | **str**|  | 
+ **esi_path_query** | **str**| The ESI path and query string (without the datasource parameter). | 
  **neucore_eve_character** | **str**| The EVE character ID those token should be used. Has priority over the query parameter &#39;datasource&#39; | [optional] 
  **neucore_eve_login** | **str**| The EVE login name from which the token should be used, defaults to core.default. | [optional] 
+ **x_compatibility_date** | **str**| The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. | [optional] 
+ **accept_language** | **str**|  | [optional] 
+ **datasource** | **str**| The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. | [optional] 
 
 ### Return type
 
@@ -522,8 +530,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** |  |  * Expires -  <br>  |
-**304** |  |  * Expires -  <br>  |
+**200** | The data from ESI.&lt;br&gt; Please note that the JSON schema type can be an object, array or number etc., unfortunately, there is no way to document this. |  * Expires - RFC7231 formatted datetime string <br>  |
+**304** | Not modified |  * Expires - RFC7231 formatted datetime string <br>  |
 **400** |  |  -  |
 **401** |  |  -  |
 **403** |  |  -  |
@@ -574,7 +582,7 @@ with neucore_api.ApiClient(configuration) as api_client:
     esi_path_query = 'esi_path_query_example' # str | The ESI path and query string (without the datasource parameter).
     neucore_eve_character = 'neucore_eve_character_example' # str | The EVE character ID those token should be used. Has priority over the query parameter 'datasource' (optional)
     neucore_eve_login = 'neucore_eve_login_example' # str | The EVE login name from which the token should be used, defaults to core.default. (optional)
-    x_compatibility_date = 'x_compatibility_date_example' # str | The ESI compatibility date. (optional)
+    x_compatibility_date = 'x_compatibility_date_example' # str | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. (optional)
     accept_language = 'accept_language_example' # str |  (optional)
     datasource = 'datasource_example' # str | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. (optional)
 
@@ -597,7 +605,7 @@ Name | Type | Description  | Notes
  **esi_path_query** | **str**| The ESI path and query string (without the datasource parameter). | 
  **neucore_eve_character** | **str**| The EVE character ID those token should be used. Has priority over the query parameter &#39;datasource&#39; | [optional] 
  **neucore_eve_login** | **str**| The EVE login name from which the token should be used, defaults to core.default. | [optional] 
- **x_compatibility_date** | **str**| The ESI compatibility date. | [optional] 
+ **x_compatibility_date** | **str**| The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. | [optional] 
  **accept_language** | **str**|  | [optional] 
  **datasource** | **str**| The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. | [optional] 
 
@@ -618,8 +626,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | The data from ESI.&lt;br&gt; Please note that the JSON schema type can be an object, array or number etc., unfortunately, there is no way to document this. |  * Expires -  <br>  |
-**304** | Not modified |  * Expires -  <br>  |
+**200** | The data from ESI.&lt;br&gt; Please note that the JSON schema type can be an object, array or number etc., unfortunately, there is no way to document this. |  * Expires - RFC7231 formatted datetime string <br>  |
+**304** | Not modified |  * Expires - RFC7231 formatted datetime string <br>  |
 **400** | Bad request, see reason phrase and/or body for more. |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
